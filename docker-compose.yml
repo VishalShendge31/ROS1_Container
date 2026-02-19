@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  ros1_pepper:
+    build: .
+    image: ros1_image
+    container_name: ros1_pepper_container
+    privileged: true
+    network_mode: host
+    
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    
+    volumes:
+      # X11 für GUI (tilix, rviz, etc.)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/root/.Xauthority:rw
+
+      # Shared Memory
+      - /dev/shm:/dev/shm
+
+      # Dein Home/Workspace (optional)
+      - ${HOME}/pepper_catkin_ws:/home/pepper_catkin_ws
+    
+    stdin_open: true
+    tty: true
+    
+    command: bash
